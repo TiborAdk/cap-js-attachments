@@ -3000,6 +3000,27 @@ describe("Tests for attachments facet disable", () => {
     expect(hiddenAttachmentsFacetTarget["@UI.Hidden"]).toEqual(true)
   })
 
+  it("Check attachment facet for inline Attachment with @UI.Hidden", async () => {
+    const res = await GET(`odata/v4/processor/$metadata?$format=json`)
+    expect(res.status).toEqual(200)
+
+    const facets =
+      res.data.ProcessorService.$Annotations[
+        "ProcessorService.SingleAttachmentHidden"
+      ]["@UI.Facets"]
+
+    const hiddenAttachmentFacetLabel = facets.some(
+      (facet) => facet.Label === "Attachment",
+    )
+    const hiddenAttachmentFacetTarget = facets.find(
+      (facet) => facet.Target === "@UI.FieldGroup#attachmentHidden",
+    )
+
+    expect(hiddenAttachmentFacetLabel).toBeTruthy()
+    expect(!!hiddenAttachmentFacetTarget).toBeTruthy()
+    expect(hiddenAttachmentFacetTarget["@UI.Hidden"]).toEqual(true)
+  })
+
   it("Attachments facet is not added when its manually added by the developer", async () => {
     const res = await GET(`odata/v4/processor/$metadata?$format=json`)
     expect(res.status).toEqual(200)

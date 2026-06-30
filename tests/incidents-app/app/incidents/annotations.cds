@@ -277,3 +277,5 @@ annotate service.SingleAttachment with @(
         ]
     }
 );
+
+annotate service.SingleAttachmentHidden with @UI.Facets: []

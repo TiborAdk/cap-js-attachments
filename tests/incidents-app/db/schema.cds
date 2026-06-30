@@ -105,6 +105,11 @@ entity SingleAttachment : cuid {
   name : String;
 }
 
+entity SingleAttachmentHidden: cuid {
+  name: String;
+}
+
+
 entity Posts : cuid, managed {
     content : String;
     comments  : Composition of many Comments on comments.post = $self;

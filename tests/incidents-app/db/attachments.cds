@@ -71,6 +71,10 @@ annotate my.SingleAttachment with {
   }
 }
 
+extend my.SingleAttachmentHidden with {
+  attachmentHidden : Attachment @UI.Hidden;
+}
+
 extend my.Posts with {
   attachments : Composition of many Attachments;
 }

@@ -7,8 +7,8 @@ using from '../db/attachments';
 service ProcessorService {
   @cds.redirection.target
   entity Incidents                    as projection on my.Incidents actions {
-    action copyIncident() returns Incidents;
-  };
+      action copyIncident() returns Incidents;
+    };
 
   entity Customers @readonly          as projection on my.Customers;
 
@@ -26,6 +26,9 @@ service ProcessorService {
 
   @odata.draft.enabled
   entity SingleAttachment             as projection on my.SingleAttachment;
+
+  @odata.draft.enabled
+  entity SingleAttachmentHidden       as projection on my.SingleAttachmentHidden;
 
   @odata.draft.enabled
   entity Posts as projection on my.Posts;
